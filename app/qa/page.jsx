@@ -23,6 +23,10 @@ function Intro() {
   return (
     <article className="py-6 sm:py-10 px-2">
       <h1 className="text-3xl sm:text-5xl font-bold text-center py-3 sm:py-5">Question Answering Tasks</h1>
+      <p className="text-center text-sm sm:text-base">
+        Leaderboard v1 uses <a href="https://github.com/facebookresearch/MLQA/blob/24bf470b2e68f2bfb93b2fd31c370bb8ee18d9ed/mlqa_evaluation_v1.py" style={{ color: "cornflowerblue" }}>German MLQA normalization</a> for both tasks.
+        Each question receives the best token F1 across its reference answers. We average over all questions, counting invalid spans as empty answers.
+      </p>
     </article>
   );
 }
@@ -31,8 +35,8 @@ function OverallTable() {
   const data = [
     {
       id: 1,
-      name: "GermanQUAD",
-      metric: "F1",
+      name: "GermanQuAD",
+      metric: "Answer token F1",
       split: "11518/2204",
       more: "https://aclanthology.org/2021.mrqa-1.4.pdf",
       license: "cc-by-4.0",
@@ -40,7 +44,7 @@ function OverallTable() {
     {
       id: 2,
       name: "MLQA",
-      metric: "mean-token",
+      metric: "Answer token F1",
       split: "512/4517",
       more: "https://arxiv.org/abs/2004.01401",
       license: "CC-BY-SA 3.0",

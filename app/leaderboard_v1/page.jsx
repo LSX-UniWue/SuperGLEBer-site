@@ -120,7 +120,11 @@ function Intro() {
       <p className="text-center text-sm sm:text-base">
         Compared to the previous{" "}
         <a href="leaderboard_v09" style={{ color: "cornflowerblue" }}>v0.9 version</a>{" "}
-        used in our paper, we updated several packages to more recent versions leading to different results. All tasks and settings remain the same.
+        used in our paper, we updated several packages to more recent versions leading to different results.
+      </p>
+      <p className="text-center text-sm sm:text-base">
+        We reran MLQA and GermanQuAD after <a href="https://github.com/LSX-UniWue/SuperGLEBer/pull/8" style={{ color: "cornflowerblue" }}>correcting QA scoring and ModernBERT training</a>.
+        Both tasks now report answer token F1 per question. All other task scores are unchanged.
       </p>
       <p className="text-center text-sm sm:text-base">The leaderboard will be updated as new results come in.</p>
     </article>
@@ -151,7 +155,7 @@ function OverallTable() {
       ],
     },
     { title: "Sentence Similarity", columns: [{ title: "Sentence Similarity", field: "similarity_pawsx", hozAlign: "center", cssClass: "vertical-line", headerTooltip: "Pearson Correlation" }] },
-    { title: "QA", columns: [{ title: "QA", field: "averageQA", hozAlign: "center", cssClass: "vertical-line", headerTooltip: "mixed" }] },
+    { title: "QA", columns: [{ title: "QA", field: "averageQA", hozAlign: "center", cssClass: "vertical-line", headerTooltip: "Mean answer token F1" }] },
   ];
 
   return <LeaderboardTable title="Overall Results" data={computeOverallData()} columns={columns} sortColumn="average" />;
@@ -265,8 +269,8 @@ function QATable() {
     {
       title: "QA",
       columns: [
-        { title: "MLQA", field: "mlqa", hozAlign: "center", headerTooltip: "mean-token" },
-        { title: "GermQUAD", field: "germanquad", hozAlign: "center", headerTooltip: "F1" },
+        { title: "MLQA", field: "mlqa", hozAlign: "center", headerTooltip: "Answer token F1" },
+        { title: "GermanQuAD", field: "germanquad", hozAlign: "center", headerTooltip: "Answer token F1" },
       ],
     },
   ];
